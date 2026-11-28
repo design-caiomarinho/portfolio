@@ -19,13 +19,21 @@ import Footer from "../components/Footer.astro";
 </Base>
 
 <style>
+  /* Pouco conteúdo: a página ocupa a altura da tela e o footer fica no fim dela */
+  :global(body:has(> .notfound)) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
   .notfound {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     gap: var(--space-stack-xs);
-    min-height: 450px;
     padding: var(--space-inset-xl);
   }
 
@@ -49,9 +57,34 @@ import Footer from "../components/Footer.astro";
   }
 
   .notfound__link {
+    position: relative;
     margin-top: var(--space-stack-md);
     color: var(--content-primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
+  }
+
+  /* Mesma linha do navbar: só no hover/foco, entrando da esquerda */
+  .notfound__link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  .notfound__link:hover::after,
+  .notfound__link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .notfound__link::after {
+      transition: none;
+    }
   }
 </style>
