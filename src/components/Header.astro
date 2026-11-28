@@ -13,14 +13,16 @@ const { project, current = "projects" } = Astro.props;
 
 const lang = getLang(Astro.url);
 const t = useUI(lang).header;
-// Projetos → âncora da home; Sobre → página própria; Currículo segue como âncora
+// Projetos → âncora da home; Sobre → página própria; Currículo → documento externo, em nova aba
+const resumeUrl = "https://docs.google.com/document/d/1sTllEA7vSGhg3hQzVHCwFZ5bWmKhpDFbuF1EUpnHfRE/edit?usp=sharing";
 // Fora da home, Projetos leva ao topo dela (com a âncora, caía direto nos cards, perto do rodapé)
-const navHrefs = [current === "projects" ? "#projects" : localizedPath(lang),localizedPath(lang, "/about"), "#resume"];
+const navHrefs = [current === "projects" ? "#projects" : localizedPath(lang),localizedPath(lang, "/about"), resumeUrl];
 const navKeys = ["projects", "about", "resume"];
 const nav = t.nav.map((item, i) => ({
   ...item,
   href: navHrefs[i],
   active: navKeys[i] === current,
+  external: navKeys[i] === "resume",
 }));
 
 // O seletor leva à mesma página no outro idioma
@@ -67,6 +69,8 @@ const languages: { code: Lang; label: string; name: string; href: string }[] = [
             <a
               class:list={["hover-line", { "is-muted": !item.active }]}
               href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
               aria-current={item.active ? "true" : undefined}
             >
               {item.label}
@@ -122,6 +126,8 @@ const languages: { code: Lang; label: string; name: string; href: string }[] = [
           <a
             class:list={["mobile-menu__link", { "is-active": item.active }]}
             href={item.href}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
             style={`--i: ${i}`}
           >
             {item.label}

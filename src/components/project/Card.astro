@@ -51,7 +51,8 @@ const t = useUI(getLang(Astro.url)).project;
   }
 
   .card__label {
-    color: var(--content-accent-secondary);
+    /* Overline: a cor do texto a 75% (4,9:1 sobre a superfície; abaixo de 72% reprova em 4,5:1) */
+    color: color-mix(in srgb, var(--content-accent-primary) 75%, transparent);
     font-family: var(--typo-body-sm-semibold-family);
     font-size: var(--typo-body-sm-semibold-size);
     font-weight: var(--typo-body-sm-semibold-weight);
@@ -70,7 +71,7 @@ const t = useUI(getLang(Astro.url)).project;
   }
 
   .card__text {
-    color: var(--content-accent-secondary);
+    color: var(--content-accent-primary);
   }
 
   .card__sources {
@@ -93,7 +94,7 @@ const t = useUI(getLang(Astro.url)).project;
   }
 
   .card__count {
-    color: var(--content-accent-secondary);
+    color: var(--content-accent-primary);
     font-family: var(--typo-body-sm-regular-family);
     font-size: var(--typo-body-sm-regular-size);
     font-weight: var(--typo-body-sm-regular-weight);

@@ -18,17 +18,17 @@
   --color-gray-900: #101828;
   --color-gray-950: #030712;
 
-  --color-orange-50: #fff7ed;
-  --color-orange-100: #ffedd4;
-  --color-orange-200: #ffd6a8;
-  --color-orange-300: #ffb86a;
-  --color-orange-400: #ff8904;
-  --color-orange-500: #ff6900;
-  --color-orange-600: #f54900;
-  --color-orange-700: #ca3500;
-  --color-orange-800: #9f2d00;
-  --color-orange-900: #7e2a0c;
-  --color-orange-950: #441306;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bedbff;
+  --color-blue-300: #8ec5ff;
+  --color-blue-400: #51a2ff;
+  --color-blue-500: #2b7fff;
+  --color-blue-600: #155dfc;
+  --color-blue-700: #1447e6;
+  --color-blue-800: #193cb8;
+  --color-blue-900: #1c398e;
+  --color-blue-950: #162456;
 
   /* ── Semânticos: neutral → gray ──────────────────── */
   --color-neutral-50: var(--color-gray-50);
@@ -43,18 +43,18 @@
   --color-neutral-900: var(--color-gray-900);
   --color-neutral-950: var(--color-gray-950);
 
-  /* ── Semânticos: brand → orange (terracota) ──────── */
-  --color-brand-50: var(--color-orange-50);
-  --color-brand-100: var(--color-orange-100);
-  --color-brand-200: var(--color-orange-200);
-  --color-brand-300: var(--color-orange-300);
-  --color-brand-400: var(--color-orange-400);
-  --color-brand-500: var(--color-orange-500);
-  --color-brand-600: var(--color-orange-600);
-  --color-brand-700: var(--color-orange-700);
-  --color-brand-800: var(--color-orange-800);
-  --color-brand-900: var(--color-orange-900);
-  --color-brand-950: var(--color-orange-950);
+  /* ── Semânticos: brand → blue ─────────────────────── */
+  --color-brand-50: var(--color-blue-50);
+  --color-brand-100: var(--color-blue-100);
+  --color-brand-200: var(--color-blue-200);
+  --color-brand-300: var(--color-blue-300);
+  --color-brand-400: var(--color-blue-400);
+  --color-brand-500: var(--color-blue-500);
+  --color-brand-600: var(--color-blue-600);
+  --color-brand-700: var(--color-blue-700);
+  --color-brand-800: var(--color-blue-800);
+  --color-brand-900: var(--color-blue-900);
+  --color-brand-950: var(--color-blue-950);
 
   /* ── Tipografia ──────────────────────────────────── */
   /* "Work Sans Variable" é o nome registrado pelo @fontsource-variable/work-sans */

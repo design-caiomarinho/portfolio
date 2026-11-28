@@ -53,7 +53,7 @@ const { text, note, hint, links } = Astro.props;
   }
 
   .notice__hint {
-    color: var(--content-accent-secondary);
+    color: var(--content-accent-primary);
   }
 
   .notice__links {
@@ -65,7 +65,7 @@ const { text, note, hint, links } = Astro.props;
   /* Mesma linha que entra da esquerda do navbar */
   .notice__link {
     position: relative;
-    color: var(--content-accent-secondary);
+    color: var(--content-accent-primary);
     font-size: var(--typo-label-md-size);
     font-weight: var(--typo-label-md-weight);
     line-height: var(--typo-label-md-line-height);
@@ -80,7 +80,7 @@ const { text, note, hint, links } = Astro.props;
     bottom: -2px;
     left: 0;
     height: 1px;
-    background: var(--border-accent-strong);
+    background: var(--content-accent-primary);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--duration-base) var(--ease-standard);
