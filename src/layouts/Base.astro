@@ -23,6 +23,7 @@ const { title, description = useUI(lang).site.description } = Astro.props;
     {
       // hreflang exige URL absoluta: só sai com `site` definido no astro.config
       Astro.site &&
+        !Astro.url.pathname.startsWith("/404") &&
         languages.map((code) => (
           <link
             rel="alternate"

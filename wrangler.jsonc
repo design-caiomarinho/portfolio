@@ -1,0 +1,11 @@
+{
+  // Publicação no Cloudflare Workers, só com arquivos estáticos (sem código de servidor).
+  // "name" precisa ser igual ao nome do Worker criado no painel.
+  "name": "portfolio",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist",
+    // Endereço inexistente mostra o dist/404.html, com status 404
+    "not_found_handling": "404-page"
+  }
+}

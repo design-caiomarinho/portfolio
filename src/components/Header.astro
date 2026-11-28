@@ -7,29 +7,36 @@ interface Props {
   project?: { title: string; meta: string; backHref?: string; backLabel?: string };
   // Item do menu em destaque (padrão: Projetos, a home)
   current?: "projects" | "about";
+  // Página de erro: não é a home nem existe em outro idioma, então os links vão para a home
+  notFound?: boolean;
 }
 
-const { project, current = "projects" } = Astro.props;
+const { project, current = "projects", notFound = false } = Astro.props;
 
 const lang = getLang(Astro.url);
 const t = useUI(lang).header;
 // Projetos → âncora da home; Sobre → página própria; Currículo → documento externo, em nova aba
 const resumeUrl = "https://docs.google.com/document/d/1sTllEA7vSGhg3hQzVHCwFZ5bWmKhpDFbuF1EUpnHfRE/edit?usp=sharing";
 // Fora da home, Projetos leva ao topo dela (com a âncora, caía direto nos cards, perto do rodapé)
-const navHrefs = [current === "projects" ? "#projects" : localizedPath(lang),localizedPath(lang, "/about"), resumeUrl];
+const onHome = current === "projects" && !notFound;
+const navHrefs = [onHome ? "#projects" : localizedPath(lang),localizedPath(lang, "/about"), resumeUrl];
 const navKeys = ["projects", "about", "resume"];
 const nav = t.nav.map((item, i) => ({
   ...item,
   href: navHrefs[i],
-  active: navKeys[i] === current,
+  active: !notFound && navKeys[i] === current,
   external: navKeys[i] === "resume",
 }));
 
-// O seletor leva à mesma página no outro idioma
+function langHref(code: Lang) {
+  return notFound ? localizedPath(code) : switchPath(Astro.url, code);
+}
+
+// O seletor leva à mesma página no outro idioma (na página de erro, à home dele)
 // `name` é o rótulo da transição de troca de idioma: o nome do idioma de destino, na própria língua
 const languages: { code: Lang; label: string; name: string; href: string }[] = [
-  { code: "en", label: "EN", name: "English (EN)", href: switchPath(Astro.url, "en") },
-  { code: "pt", label: "PT", name: "Português (PT-BR)", href: switchPath(Astro.url, "pt") },
+  { code: "en", label: "EN", name: "English (EN)", href: langHref("en") },
+  { code: "pt", label: "PT", name: "Português (PT-BR)", href: langHref("pt") },
 ];
 ---
 
