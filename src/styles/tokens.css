@@ -18,17 +18,17 @@
   --color-gray-900: #101828;
   --color-gray-950: #030712;
 
-  --color-teal-50: #f0fdfa;
-  --color-teal-100: #cbfbf1;
-  --color-teal-200: #96f7e4;
-  --color-teal-300: #46ecd5;
-  --color-teal-400: #00d5be;
-  --color-teal-500: #00bba7;
-  --color-teal-600: #009689;
-  --color-teal-700: #00786f;
-  --color-teal-800: #005f5a;
-  --color-teal-900: #0b4f4a;
-  --color-teal-950: #022f2e;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bedbff;
+  --color-blue-300: #8ec5ff;
+  --color-blue-400: #51a2ff;
+  --color-blue-500: #2b7fff;
+  --color-blue-600: #155dfc;
+  --color-blue-700: #1447e6;
+  --color-blue-800: #193cb8;
+  --color-blue-900: #1c398e;
+  --color-blue-950: #162456;
 
   /* ── Semânticos: neutral → gray ──────────────────── */
   --color-neutral-50: var(--color-gray-50);
@@ -43,18 +43,18 @@
   --color-neutral-900: var(--color-gray-900);
   --color-neutral-950: var(--color-gray-950);
 
-  /* ── Semânticos: brand → teal ────────────────────── */
-  --color-brand-50: var(--color-teal-50);
-  --color-brand-100: var(--color-teal-100);
-  --color-brand-200: var(--color-teal-200);
-  --color-brand-300: var(--color-teal-300);
-  --color-brand-400: var(--color-teal-400);
-  --color-brand-500: var(--color-teal-500);
-  --color-brand-600: var(--color-teal-600);
-  --color-brand-700: var(--color-teal-700);
-  --color-brand-800: var(--color-teal-800);
-  --color-brand-900: var(--color-teal-900);
-  --color-brand-950: var(--color-teal-950);
+  /* ── Semânticos: brand → blue ─────────────────────── */
+  --color-brand-50: var(--color-blue-50);
+  --color-brand-100: var(--color-blue-100);
+  --color-brand-200: var(--color-blue-200);
+  --color-brand-300: var(--color-blue-300);
+  --color-brand-400: var(--color-blue-400);
+  --color-brand-500: var(--color-blue-500);
+  --color-brand-600: var(--color-blue-600);
+  --color-brand-700: var(--color-blue-700);
+  --color-brand-800: var(--color-blue-800);
+  --color-brand-900: var(--color-blue-900);
+  --color-brand-950: var(--color-blue-950);
 
   /* ── Tipografia ──────────────────────────────────── */
   /* "Work Sans Variable" é o nome registrado pelo @fontsource-variable/work-sans */
@@ -117,21 +117,22 @@
   --content-secondary: var(--color-neutral-600);
   --content-tertiary: var(--color-neutral-500);
   --content-accent-primary: var(--color-brand-900);
-  --content-accent-secondary: var(--color-brand-700);
+  --content-accent-secondary: var(--color-brand-800);
 
   --surface-default: var(--color-neutral-50);
   --surface-strong: var(--color-neutral-50);
   --surface-emphasis: var(--color-neutral-100);
   --surface-inverse: var(--color-neutral-950);
   --surface-accent-soft: var(--color-brand-50);
-  --surface-accent-default: var(--color-brand-400);
+  --surface-accent-default: var(--color-brand-600);
 
   --border-default: var(--color-neutral-200);
   --border-soft: var(--color-neutral-100);
+  --border-strong: var(--color-neutral-300); /* NOVO: conferir no Figma */
   --border-inverse: var(--color-neutral-900);
-  --border-accent-soft: var(--color-teal-100);
-  --border-accent-default: var(--color-teal-400);
-  --border-accent-strong: var(--color-teal-700);
+  --border-accent-soft: var(--color-brand-200);
+  --border-accent-default: var(--color-brand-600);
+  --border-accent-strong: var(--color-brand-800);
 
   /* ── layout: space/stack ────────────────────────── */
   --space-stack-2xs: var(--spacing-4);

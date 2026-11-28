@@ -21,14 +21,16 @@ Node 22.23.4 ou mais novo (`.node-version` aponta para o 24).
 - `src/components/`, `src/layouts/` — header, hero, footer, transição de página, layout de case.
 - `public/` — imagens dos cases, ícones, fontes, `robots.txt` e `_headers` (cache do Cloudflare).
 
-## Publicar no Cloudflare Pages
+## Publicar no Cloudflare (Workers)
 
+No painel, crie um Worker chamado `portfolio` conectado a este repositório (a configuração está em `wrangler.jsonc`).
+
+- Branch de produção: `main`
 - Build command: `npm run build`
-- Output directory: `dist`
-- Variável opcional: `NODE_VERSION` (se não usar o `.node-version`)
+- Deploy command: `npx wrangler deploy`
+- A versão do Node vem do `.node-version`
 
 ## Pendências antes de publicar
 
-- Link do currículo (`#resume` no menu, em `src/i18n/index.ts`).
 - Links do app Praieros (`liveUrl` em `src/pages/[...lang]/projects/praieros.astro`).
 - Definir `site` no `astro.config.mjs` com o domínio final (ativa `hreflang` e URLs absolutas).

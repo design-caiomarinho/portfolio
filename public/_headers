@@ -2,8 +2,8 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/projects/*
-  Cache-Control: public, max-age=2592000
+# /projects/ fica sem regra de propósito: o caminho serve tanto as páginas dos cases quanto
+# as imagens, que mudam sem trocar de nome. Vale o padrão do Cloudflare (revalida a cada visita).
 
 /icons/*
   Cache-Control: public, max-age=2592000
