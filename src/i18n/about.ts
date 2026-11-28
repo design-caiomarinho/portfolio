@@ -6,7 +6,7 @@ import type { Lang } from "./index";
  * Links e e-mail ficam em `contact`, iguais nos dois idiomas.
  */
 export const contact = {
-  email: "design.caiomarinho@gmail.com",
+  email: "contact@caiomarinho.com",
   linkedin: "https://www.linkedin.com/in/caiovmss/",
   github: "https://github.com/design-caiomarinho/",
 };
