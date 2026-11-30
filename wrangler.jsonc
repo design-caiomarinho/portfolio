@@ -1,7 +1,7 @@
 {
   // Publicação no Cloudflare Workers, só com arquivos estáticos (sem código de servidor).
   // "name" precisa ser igual ao nome do Worker criado no painel.
-  "name": "portfolio",
+  "name": "caiomarinho-portfolio",
   "compatibility_date": "2026-11-28",
   "assets": {
     "directory": "./dist",

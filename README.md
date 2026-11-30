@@ -23,7 +23,7 @@ Node 22.23.4 ou mais novo (`.node-version` aponta para o 24).
 
 ## Publicar no Cloudflare (Workers)
 
-No painel, crie um Worker chamado `portfolio` conectado a este repositório (a configuração está em `wrangler.jsonc`).
+No painel, crie um Worker chamado `caiomarinho-portfolio` conectado a este repositório (a configuração está em `wrangler.jsonc`).
 
 - Branch de produção: `main`
 - Build command: `npm run build`
