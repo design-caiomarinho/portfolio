@@ -13,25 +13,25 @@ export const getStaticPaths = langPaths;
 const lang = getLang(Astro.url);
 ---
 
-<Base title="Caio Marinho">
+<Base title="Caio Marinho | Product Designer">
   <Header />
   <main>
     <Hero />
     <!-- Mobile: uma coluna. Desktop: grid de duas colunas -->
     <div class="projects" id="projects">
       <ProjectPreview
-        title="Praieros"
-        meta="Web App, 2026"
-        image="/projects/praieros/thumb.webp"
-        eager
-        href={localizedPath(lang, "/projects/praieros")}
-      />
-      <ProjectPreview
         title="Prysmo"
         meta={prysmo(lang)("case.meta")}
         image="/projects/prysmo/thumb.webp"
         eager
         href={localizedPath(lang, "/projects/prysmo")}
+      />
+      <ProjectPreview
+        title="Praieros"
+        meta="Web App, 2026"
+        image="/projects/praieros/thumb.webp"
+        eager
+        href={localizedPath(lang, "/projects/praieros")}
       />
     </div>
   </main>

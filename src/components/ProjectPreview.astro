@@ -73,24 +73,27 @@ const Tag = href ? "a" : "div";
 <script>
   // Cada projeto repete a animação de entrada do site ao entrar na viewport,
   // só na primeira vez.
-  // Os que já estão visíveis ao carregar mantêm os atrasos da sequência de
-  // abertura (0,7s / 0,8s); os demais animam sem espera conforme o scroll.
+  // Os que já estão visíveis ao carregar esperam a sequência de abertura (0,7s);
+  // os demais animam sem espera conforme o scroll.
+  // Cards que entram juntos (lado a lado no desktop) vêm em cascata, na ordem da página.
+  const cascadeStep = 0.15;
   const projects = document.querySelectorAll<HTMLElement>(".project");
+  // A primeira chamada do observer é o carregamento, por mais que a página demore a desenhar
   let initialPass = true;
-  setTimeout(() => (initialPass = false), 300);
 
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        const items = entry.target.querySelectorAll<HTMLElement>("[data-reveal-scroll]");
-        if (entry.isIntersecting) {
-          if (!initialPass) {
-            items.forEach((el, i) => el.style.setProperty("--reveal-delay", `${i * 0.1}s`));
-          }
-          items.forEach((el) => el.setAttribute("data-in-view", ""));
+      const base = initialPass ? 0.7 : 0;
+      initialPass = false;
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, card) => {
+          entry.target.querySelectorAll<HTMLElement>("[data-reveal-scroll]").forEach((el, i) => {
+            el.style.setProperty("--reveal-delay", `${base + card * cascadeStep + i * 0.1}s`);
+            el.setAttribute("data-in-view", "");
+          });
           observer.unobserve(entry.target);
-        }
-      }
+        });
     },
     { rootMargin: "0px 0px -10% 0px" },
   );
