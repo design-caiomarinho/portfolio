@@ -32,5 +32,4 @@ No painel, crie um Worker chamado `caiomarinho-portfolio` conectado a este repos
 
 ## Pendências antes de publicar
 
-- Links do app Praieros (`liveUrl` em `src/pages/[...lang]/projects/praieros.astro`).
 - Definir `site` no `astro.config.mjs` com o domínio final (ativa `hreflang` e URLs absolutas).
