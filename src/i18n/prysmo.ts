@@ -50,8 +50,8 @@ const copy = {
     pt: "Período: Em andamento",
   },
   "case.note-text": {
-    en: "A quick heads-up: this case is about an 8-minute read. I would really like to show you how I made each decision, not just how the screens look. Thanks for taking the time.",
-    pt: "Um aviso rápido: este case leva cerca de 8 minutos de leitura. Gostaria muito de mostrar como tomei cada decisão, e não só como as telas ficaram. Obrigado por dedicar esse tempo.",
+    en: "A quick heads-up: this case is about a 10-minute read. I would really like to show you how I made each decision, not just how the screens look. Thanks for taking the time.",
+    pt: "Um aviso rápido: este case leva cerca de 10 minutos de leitura. Gostaria muito de mostrar como tomei cada decisão, e não só como as telas ficaram. Obrigado por dedicar esse tempo.",
   },
   "case.note-images": {
     en: "Names and data in the images are fictional.",
@@ -85,16 +85,24 @@ const copy = {
     pt: "Introdução",
   },
   "intro.lead1": {
-    en: "A speech is given in Congress. Before a client hears about it, a team reads it and decides which passages matter. How does that team know what happens next?",
-    pt: "Um discurso é feito no Congresso. Antes de um cliente saber dele, uma equipe o lê e decide quais trechos importam. Como essa equipe sabe o que acontece depois?",
+    en: "Who reads a speech in Congress before the client hears about it, and how does the next team know what comes after?",
+    pt: "Quem lê um discurso no Congresso antes de o cliente saber dele, e como a equipe seguinte sabe o que vem depois?",
   },
   "intro.text1": {
-    en: "Prysmo is a legislative intelligence platform. The Content team reads each official transcript and marks the passages that matter, and two more teams take the work from there. The screens were built without design, and the team felt it. When I looked closer, the trouble was not only on the screen. It was in what happened to the work after the team sent it on.",
-    pt: "O Prysmo é uma plataforma de inteligência legislativa. A equipe de Conteúdo lê cada nota taquigráfica e marca os trechos que importam, e outras duas equipes seguem o trabalho a partir dali. As telas foram feitas sem design, e a equipe sentia isso. Ao olhar de perto, vi que o problema não estava só na tela. Estava no que acontecia com o trabalho depois que a equipe o passava adiante.",
+    en: "Prysmo is a legislative intelligence platform. The flow in this case is only one part of it: the routine of the internal team that prepares each speech before it reaches the client. First, the Content team reads the official transcripts and marks the relevant passages. Then the Issues Analyst classifies each passage by topic, and Client Service registers clients, stance and impact until the speech reaches the Prysmo app. The screens were born inside the development team: they worked, but never went through design. For the people using them every day, what UX solves was missing, such as hierarchy, states and language, and it showed.",
+    pt: "O Prysmo é uma plataforma de inteligência legislativa. O fluxo deste case é só uma parte dela: a rotina da equipe interna que prepara cada discurso antes de ele chegar ao cliente. Primeiro, a equipe de Conteúdo lê as transcrições oficiais e marca os trechos relevantes. Depois, o Analista de Issues classifica cada trecho por tema, e o Atendimento cadastra clientes, posicionamento e impacto até o discurso chegar ao app Prysmo. As telas nasceram dentro do time de desenvolvimento: funcionavam, mas nunca passaram por design. Para quem as usava todo dia, faltava o que o UX resolve, como hierarquia, estados e linguagem, e isso se sentia.",
   },
   "intro.text2": {
-    en: "This case is my redesign of the Content team's curation flow, the first of three in the project. I mapped the whole path of a speech first, then designed Content's screens on top of it. The Content flow is delivered. While the other two are being designed, here is how I got to it.",
-    pt: "Este case é o meu redesenho do fluxo de curadoria da equipe de Conteúdo, o primeiro dos três do projeto. Mapeei primeiro o caminho inteiro de um discurso e depois desenhei as telas do Conteúdo em cima dele. O fluxo do Conteúdo está entregue. Enquanto os outros dois são desenhados, acompanhe como cheguei até ele.",
+    en: "This project redesigns how speeches move between those teams. This case shows the first stage: a UX Review of the whole flow and the refinements to the Content screens, the first to be ready. The project is still ongoing.",
+    pt: "Este projeto redesenha como os discursos circulam entre essas equipes. Este case mostra a primeira etapa: um UX Review do fluxo inteiro e os refinamentos das telas de Conteúdo, as primeiras a ficarem prontas. O projeto segue em andamento.",
+  },
+  "intro.quote-label": {
+    en: "Where it all starts",
+    pt: "Onde tudo começa",
+  },
+  "intro.quote": {
+    en: "Before the client knows, a team reads and decides which passages matter.",
+    pt: "Antes de o cliente saber, uma equipe lê e decide quais trechos importam.",
   },
 
   // 3. Context
@@ -103,44 +111,12 @@ const copy = {
     pt: "Contexto",
   },
   "context.text1": {
-    en: "Prysmo is a platform from Prospectiva. Its teams use it to follow what is said in the Brazilian Congress and to serve their clients.",
-    pt: "O Prysmo é uma plataforma da Prospectiva. As equipes a usam para acompanhar o que é dito no Congresso Nacional e atender seus clientes.",
+    en: "Prospectiva uses Prysmo to follow speeches in the Brazilian Congress. Each team works in its own application and with a different unit of work: the transcript, in Content, the case, in Issues Analyst, and the passage, in Client Service. At each handoff the speech changes screen and unit, and that is where it is most at risk of getting lost.",
+    pt: "A Prospectiva usa o Prysmo para acompanhar discursos no Congresso Brasileiro. Cada equipe trabalha em uma aplicação própria e com uma unidade de trabalho diferente: a nota, em Conteúdo, o caso, no Analista de Issues, e o trecho, no Atendimento. A cada passagem o discurso muda de tela e de unidade, e é aí que ele corre mais risco de se perder.",
   },
   "context.text2": {
-    en: "Three teams work on each speech, one after the other. Each one sees a different application, with its own unit of work: note, case, issue, passage. This case follows the first team.",
-    pt: "Três equipes trabalham em cada discurso, uma depois da outra. Cada uma enxerga um aplicativo diferente, com sua própria unidade de trabalho: nota, caso, issue, trecho. Este case acompanha a primeira equipe.",
-  },
-  "context.step": {
-    en: "Step",
-    pt: "Etapa",
-  },
-  "context.team1.name": {
-    en: "Content",
-    pt: "Conteúdo",
-  },
-  "context.team1.text": {
-    en: "Reads each official transcript and marks the passages that matter most.",
-    pt: "Lê a nota taquigráfica de cada discurso e marca os trechos que mais importam.",
-  },
-  "context.team2.name": {
-    en: "Issues Analyst",
-    pt: "Analista de Issues",
-  },
-  "context.team2.text": {
-    en: "Reviews the marked passages of each speech and sorts them all by issue.",
-    pt: "Recebe os trechos marcados, analisa o conteúdo e classifica cada um por issue.",
-  },
-  "context.team3.name": {
-    en: "Client Service",
-    pt: "Atendimento",
-  },
-  "context.team3.text": {
-    en: "Registers which clients care about it and how the speech affects each one.",
-    pt: "Cadastra os clientes interessados e o impacto do discurso para cada um deles.",
-  },
-  "context.text3": {
-    en: "The screens were built by the development team, with no design work. I was brought in to improve how the teams' work flows. I started with the whole path of a speech, so that Content's screens would fit what comes after them.",
-    pt: "As telas foram feitas pela equipe de desenvolvimento, sem trabalho de design. Fui chamado para melhorar como o trabalho das equipes flui. Comecei pelo caminho inteiro de um discurso, para que as telas do Conteúdo se encaixassem no que vem depois delas.",
+    en: "The business goal was clear from the start: take each speech from the official transcript to Prysmo, classified and with no bottlenecks between teams.",
+    pt: "O objetivo de negócio ficou claro desde o início: levar cada discurso da nota taquigráfica até o Prysmo, classificado e sem gargalos entre as equipes.",
   },
   "context.compare-before-alt": {
     en: "Before: list of official transcripts with three counters at the top, collapsed filters and a \"View transcript\" button on each session.",
@@ -169,60 +145,64 @@ const copy = {
     pt: "Problema",
   },
   "problem.lead1": {
-    en: "Content's work was clear on screen and confusing once it left it.",
-    pt: "O trabalho do Conteúdo era claro na tela e confuso depois que saía dela.",
+    en: "What keeps the speech from flowing?",
+    pt: "O que impede o discurso de fluir?",
   },
   "problem.text1": {
-    en: "I walked through the test environment in every role and recorded 162 findings, 69 of them in Content. The signs of the problem always showed up where the team's work leaves its hands and reaches the next one.",
-    pt: "Percorri o ambiente de teste em todos os papéis e registrei 162 achados, 69 deles no Conteúdo. Os sinais do problema apareciam sempre onde o trabalho da equipe sai de suas mãos e chega à próxima.",
+    en: "In the flow audit I led, I went through the 33 screens of the three teams and recorded 162 usability, interface and copy clarity issues. Four themes show how they play out in the teams' routine.",
+    pt: "Na auditoria do fluxo que conduzi, percorri as 33 telas das três equipes e registrei 162 problemas de usabilidade, interface e clareza dos textos. Quatro temas mostram como eles se manifestam na rotina das equipes.",
   },
   "problem.card1.label": {
-    en: "Naming",
-    pt: "Nomenclatura",
+    en: "Consistency",
+    pt: "Consistência",
   },
   "problem.card1.title": {
-    en: "Five names, one moment",
-    pt: "Cinco nomes, um momento",
+    en: "One concept, many names",
+    pt: "Um conceito, vários nomes",
   },
   "problem.card1.text": {
-    en: "Across the system's screens, a single moment of a speech was identified by five different names.",
-    pt: "Nas telas do sistema, um único momento de um discurso aparecia identificado por cinco nomes diferentes.",
+    en: "The same concept gets different names across screens and teams, and whoever follows the passage has to translate.",
+    pt: "O mesmo conceito recebe nomes diferentes entre telas e equipes, e quem acompanha o trecho precisa traduzir.",
   },
   "problem.card2.label": {
     en: "Concentration",
     pt: "Concentração",
   },
   "problem.card2.title": {
-    en: "69 findings in Content",
-    pt: "69 achados no Conteúdo",
+    en: "A pattern, not a screen",
+    pt: "Um padrão, não uma tela",
   },
   "problem.card2.text": {
-    en: "It was the highest number among the three roles: 69 of the 162 findings recorded in the walkthrough.",
-    pt: "Foi o maior número entre os três papéis: 69 dos 162 achados registrados em todo o percurso.",
+    en: "The issues form 14 themes, and ten of them show up in all three teams, not on a single screen.",
+    pt: "Os problemas formam 14 temas, e dez deles aparecem nas três equipes, não em uma tela só.",
   },
   "problem.card3.label": {
-    en: "Status",
-    pt: "Status",
+    en: "Traceability",
+    pt: "Rastreabilidade",
   },
   "problem.card3.title": {
-    en: "Missing from the trail",
-    pt: "Ajuste fora da trilha",
+    en: "Where is the passage?",
+    pt: "Onde está o trecho?",
   },
   "problem.card3.text": {
-    en: "When Client Service asked for a change, a passage marked by Content still showed as done.",
-    pt: "Quando o Atendimento pedia um ajuste, o trecho marcado pelo Conteúdo ainda constava como concluído.",
+    en: "Whoever receives the passage does not know for sure where it is or what has already been done with it.",
+    pt: "Quem recebe o trecho não sabe ao certo onde ele está nem o que já foi feito com ele.",
   },
   "problem.card4.label": {
-    en: "Critical risk",
-    pt: "Risco crítico",
+    en: "Cross-team impact",
+    pt: "Impacto entre equipes",
   },
   "problem.card4.title": {
-    en: "One-click restart",
-    pt: "Reinício em um clique",
+    en: "Effect without warning",
+    pt: "Efeito sem aviso",
   },
   "problem.card4.text": {
-    en: "In Content, one click could restart a case and undo other teams' work, with no warning on the button.",
-    pt: "No Conteúdo, um clique podia reiniciar um caso e desfazer o trabalho de outras equipes, sem aviso.",
+    en: "What one team does changes the next team's work, and the effect is not clear at the moment it happens.",
+    pt: "O que uma equipe faz altera o trabalho da seguinte, e o efeito não fica claro na hora em que acontece.",
+  },
+  "problem.text4": {
+    en: "These four are slices: the diagnosis has other themes, and almost all of them trace back to two structural causes that reinforce each other. The first is about process. The flow runs without rules for what falls outside the happy path (returning a passage, who is responsible for it, what gets recorded, the vocabulary of states), and each screen improvises its own answer. The second is about the interface. Without hierarchy, all information weighs the same, the main action does not stand out and colors and badges have no legend. One makes the other worse: with no rule defined, the screen has nothing to prioritize.",
+    pt: "Esses quatro são recortes: o diagnóstico tem outros temas, e quase todos remontam a duas causas estruturais que se reforçam. A primeira é de processo. O fluxo opera sem regras para o que foge do caminho feliz (devolução de um trecho, responsabilidade por ele, o que fica registrado, vocabulário dos estados), e cada tela improvisa a própria resposta. A segunda é de interface. Sem hierarquia, a informação pesa igual, a ação principal não se destaca e cores e selos não têm legenda. Uma agrava a outra: sem regra definida, a tela não tem o que priorizar.",
   },
   "problem.image-slot1": {
     en: "End-to-end flow with return paths",
@@ -241,8 +221,9 @@ const copy = {
     pt: "O problema, em uma frase",
   },
   "problem.text3": {
-    en: "Anyone working in Content needs to mark the right passages with confidence and then know where each one is, who has it, and what happens when they edit it or when it comes back. Without that, work stalls between teams, or Content undoes other teams' work without knowing.",
-    pt: "Quem trabalha no Conteúdo precisa marcar os trechos certos com segurança e saber depois onde cada um está, com quem está e o que acontece quando o edita ou quando ele volta. Sem isso, o trabalho trava entre as equipes, ou o Conteúdo desfaz o trabalho de outras equipes sem saber.",
+    en: "Each screen serves the team that uses it well. What the flow does not yet account for is the handoff between them, and it is in that transition, when the passage changes hands, screen and unit of work, that the speech loses its way.",
+    // Espaço inseparável depois das palavras de uma letra, para nenhuma ficar sozinha no fim da linha
+    pt: "Cada tela atende bem a equipe que a usa. O que o fluxo ainda não contempla é a passagem entre elas, e é nessa transição, em que o trecho muda de mãos, de tela e de unidade de trabalho, que o discurso perde o rumo.",
   },
 
   // 5. Solution
@@ -251,48 +232,44 @@ const copy = {
     pt: "Solução",
   },
   "solution.lead1": {
-    en: "Designing Content's screens on top of the map of the whole flow.",
-    pt: "Desenhar as telas do Conteúdo sobre o mapa do fluxo inteiro.",
-  },
-  "solution.text1": {
-    en: "The solution is a curation flow where the team reads, selects, marks and tracks each passage, and where every handoff to the next team is defined. Three decisions support it.",
-    pt: "A solução é um fluxo de curadoria em que a equipe lê, seleciona, marca e acompanha cada trecho, e em que cada passagem para a equipe seguinte é definida. Três decisões o sustentam.",
+    en: "The audit guided three approach decisions",
+    pt: "A auditoria orientou três decisões de abordagem",
   },
   "solution.d1.label": {
     en: "Decision 1",
     pt: "Decisão 1",
   },
   "solution.d1.title": {
-    en: "Look at the whole flow before fixing Content",
-    pt: "Olhar o fluxo inteiro antes de consertar o Conteúdo",
+    en: "Map the whole flow before fixing one team",
+    pt: "Mapear o fluxo inteiro antes de corrigir uma equipe",
   },
   "solution.d1.text": {
-    en: "I could have audited only Content. I mapped all three teams first. The map showed a clear main path and five return paths with no defined destination: a rejection in review, an adjustment request, an edit, a reopening and a revocation. Each one crosses the boundary between two teams, so no single screen could solve it. Fixing Content without this map would have meant redoing part of the work later.",
-    pt: "Eu poderia ter auditado só o Conteúdo. Mapeei as três equipes primeiro. O mapa mostrou um caminho principal claro e cinco caminhos de volta sem destino definido: uma rejeição na revisão, um pedido de ajuste, uma edição, uma reabertura e uma revogação. Cada um atravessa a fronteira entre duas equipes, então nenhuma tela isolada resolveria. Consertar o Conteúdo sem esse mapa significaria refazer parte do trabalho depois.",
+    en: "Optimizing one team in isolation shifts the problem to the next. The end-to-end map put the main path side by side with five return paths (a rejection in review, an adjustment request, an edit, a reopening and a revocation), and showed that these returns still had no defined destination.",
+    pt: "Otimizar uma equipe isoladamente desloca o problema para a seguinte. O desenho de ponta a ponta colocou lado a lado o caminho principal e cinco caminhos de volta (rejeição na revisão, pedido de ajuste, edição, reabertura e revogação), e mostrou que esses retornos ainda não tinham destino definido.",
   },
   "solution.d2.label": {
     en: "Decision 2",
     pt: "Decisão 2",
   },
   "solution.d2.title": {
-    en: "Make visible what Content causes in the other teams",
-    pt: "Tornar visível o que o Conteúdo causa nas outras equipes",
+    en: "Make the impact on the other teams visible",
+    pt: "Tornar visível o impacto nas outras equipes",
   },
   "solution.d2.text": {
-    en: "The critical finding came from this idea. Editing a passage that was already classified restarted the case and sent it back to the analyst, and the only warning sat inside the edit window. On the flow map, I drew where each action lands in the next team. Then I wrote the rules the team needed to confirm, as assumptions built from the findings: fixing only a speaker's name does not restart the case, changing the passage or the teams does, and the button says so first. Revoking asks for a reason, notifies the teams that received the passage and keeps registered clients as history.",
-    pt: "O achado crítico nasceu dessa ideia. Editar um trecho já classificado reiniciava o caso e o devolvia ao analista, e o único aviso ficava dentro da janela de edição. No mapa do fluxo, desenhei onde cada ação chega na equipe seguinte. Depois escrevi as regras que o time precisava confirmar, como suposições construídas a partir dos achados: corrigir só o nome do orador não reinicia o caso, mudar o trecho ou as equipes reinicia, e o botão avisa antes. Revogar pede um motivo, avisa as equipes que receberam o trecho e mantém os clientes cadastrados como histórico.",
+    en: "To move forward without stalling while waiting for decisions, I framed the rules for editing, returning and revoking as numbered assumptions, each with the expected effect if it changes. That way the design keeps moving and the team validates specific points.",
+    pt: "Para avançar sem travar à espera de decisões, formulei as regras de edição, devolução e revogação como premissas numeradas, cada uma com o efeito previsto caso ela mude. Assim o desenho segue em frente e o time valida pontos objetivos.",
   },
   "solution.d3.label": {
     en: "Decision 3",
     pt: "Decisão 3",
   },
   "solution.d3.title": {
-    en: "Separate what depends on the team from what does not",
-    pt: "Separar o que depende do time do que não depende",
+    en: "Separate what depends on a decision from what is only interface",
+    pt: "Separar o que depende de decisão do que é só interface",
   },
   "solution.d3.text": {
-    en: "Some findings could not be designed until the team decided on a rule. Others were purely interface. Mixing the two would have stalled the design. 47 of the 162 findings did not depend on anyone's decision, so they went straight into design. For the rest, I wrote eight assumptions, each with what changes if it is wrong. A correction from the team changes one screen, not the whole flow.",
-    pt: "Alguns achados não podiam ser desenhados até o time decidir uma regra. Outros eram só interface. Misturar os dois travaria o desenho. 47 dos 162 achados não dependiam da decisão de ninguém, então foram direto para o desenho. Para o restante, escrevi oito suposições, cada uma com o que muda se ela estiver errada. Uma correção do time muda uma tela, e não o fluxo inteiro.",
+    en: "Of the 162 findings, 55 depend on a flow rule, 47 are purely interface, 57 combine both and 3 are bugs. With that reading, the interface moves ahead without waiting for decisions, and whatever depends on them reaches the team as a specific question.",
+    pt: "Dos 162 achados, 55 dependem de regra de fluxo, 47 são puramente de interface, 57 combinam os dois e 3 são defeitos. Com essa leitura, a interface avança sem esperar decisões, e o que depende delas chega ao time como pergunta objetiva.",
   },
 
   // 6. UI Highlights
@@ -301,12 +278,12 @@ const copy = {
     pt: "Destaques de UI",
   },
   "highlights.intro1": {
-    en: "The first team's work, up close",
-    pt: "O trabalho da primeira equipe, de perto",
+    en: "From the session list to marking and the history of each passage",
+    pt: "Da lista de sessões à marcação e ao histórico de cada trecho",
   },
   "highlights.intro2": {
-    en: "Medium-fidelity screens from the Figma file, built on the flow map.",
-    pt: "Telas de média fidelidade do arquivo no Figma, feitas sobre o mapa do fluxo.",
+    en: "Each screen responds to findings from the audit and follows the order of the work, from reading the transcript to marking the passages and the history of each one.",
+    pt: "Cada tela responde a achados da auditoria e segue a ordem do trabalho, da leitura da nota à marcação dos trechos e ao histórico de cada um.",
   },
   "highlights.list.caption": {
     en: "The list opens on pending notes, with counters and filters above.",
@@ -363,141 +340,105 @@ const copy = {
     pt: "Processo",
   },
   "process.lead1": {
-    en: "Audit the whole flow first. Then separate what the team decides from what is only screen.",
-    pt: "Auditar o fluxo inteiro primeiro. Depois separar o que o time decide do que é só tela.",
+    en: "The method followed a sequence in which each step answered a question and left traceable evidence",
+    pt: "O método seguiu uma sequência em que cada etapa respondia a uma pergunta e deixava uma evidência rastreável",
   },
   // Rótulos das etapas, no mesmo formato do case Praieros
   "process.step1.label": {
-    en: "01 / Care",
-    pt: "01 / Cuidado",
+    en: "01 / Planning",
+    pt: "01 / Planejamento",
   },
   "process.step2.label": {
-    en: "02 / Overview",
-    pt: "02 / Visão geral",
+    en: "02 / Walkthrough",
+    pt: "02 / Percurso",
   },
   "process.step3.label": {
-    en: "03 / Analysis",
-    pt: "03 / Análise",
+    en: "03 / Mapping",
+    pt: "03 / Mapeamento",
   },
   "process.step4.label": {
-    en: "04 / Patterns",
-    pt: "04 / Padrões",
+    en: "04 / Analysis",
+    pt: "04 / Análise",
   },
   "process.step5.label": {
-    en: "05 / Triage",
-    pt: "05 / Triagem",
+    en: "05 / Logging",
+    pt: "05 / Registro",
   },
   "process.step6.label": {
-    en: "06 / Validation",
-    pt: "06 / Validação",
+    en: "06 / Grouping",
+    pt: "06 / Agrupamento",
   },
   "process.step7.label": {
-    en: "07 / Delivery",
-    pt: "07 / Entrega",
+    en: "07 / Prioritization",
+    pt: "07 / Priorização",
   },
   "process.step8.label": {
-    en: "08 / Scope",
-    pt: "08 / Escopo",
+    en: "08 / Validation",
+    pt: "08 / Validação",
   },
   "process.item1": {
-    en: "Auditing without disrupting the work",
-    pt: "Auditar sem interromper o trabalho",
+    en: "Plan the audit",
+    pt: "Planejar a auditoria",
   },
   "process.item2": {
-    en: "Prysmo is a system the teams depend on every day. How I audited mattered as much as what I would find. I worked in the test environment and took care not to disrupt the teams' work or the analyses in progress. I went through the system the way each role sees it, one at a time, before judging any single screen.",
-    pt: "O Prysmo é um sistema de que as equipes dependem todos os dias. A forma de auditar importava tanto quanto o que eu encontraria. Trabalhei no ambiente de teste e tomei cuidado para não atrapalhar o trabalho das equipes nem as análises em andamento. Percorri o sistema como cada papel o enxerga, um por vez, antes de julgar qualquer tela isolada.",
+    en: "Business goal, scope and a task-based approach, following the speech from the transcript to Prysmo. Page-by-page analysis came in as a complement, because the problem lies in the handoff between teams, which no single screen shows.",
+    pt: "Objetivo de negócio, escopo e uma abordagem por tarefa, seguindo o discurso da nota ao Prysmo. A análise por página entrou como complemento, porque o problema está na passagem entre equipes, que nenhuma tela mostra sozinha.",
   },
   "process.item3": {
-    en: "What each team receives and passes on",
-    pt: "O que cada equipe recebe e entrega",
+    en: "Walk the flow without disrupting real work",
+    pt: "Percorrer o fluxo sem interromper o trabalho real",
   },
   "process.item4": {
-    en: "An overview of the three roles came before any deep dive. For each role, I recorded what it receives, what it does, what it passes on and who gets notified. Starting with the big picture avoids fixing one team without knowing what the next one expects to receive.",
-    pt: "Uma visão geral dos três papéis veio antes de qualquer mergulho. Para cada papel, registrei o que recebe, o que faz, o que passa adiante e quem é avisado. Começar pelo geral evita consertar uma equipe sem saber o que a próxima espera receber.",
+    en: "Test environment, in read-only mode, across the four roles. No action that changes data was performed, and whatever depended on one was left as \"to be confirmed\".",
+    pt: "Ambiente de teste, em modo só leitura, nos quatro papéis. Nenhuma ação que altera dados foi executada, e o que dependia delas ficou como “a confirmar”.",
   },
   "process.item5": {
-    en: "One role at a time",
-    pt: "Um papel por vez",
+    en: "Map roles, states and actions",
+    pt: "Mapear papéis, estados e ações",
   },
   "process.item6": {
-    en: "Three lenses, one scale. I went deep one role at a time, through the lenses of usability, interface and clarity of text. Each finding got a severity, an effort estimate and the source of its evidence: seen on screen, said by the team, inference or hypothesis.",
-    pt: "Três lentes, uma escala. Aprofundei um papel por vez, pelas lentes de usabilidade, interface e clareza dos textos. Cada achado recebeu uma severidade, uma estimativa de esforço e a origem da evidência: visto na tela, dito pela equipe, inferência ou hipótese.",
-  },
-  "process.image-slot1": {
-    en: "Affinity map",
-    pt: "Mapa de afinidade",
-  },
-  "process.caption1": {
-    en: "162 findings in 14 themes, color-coded by severity.",
-    pt: "162 achados em 14 temas, coloridos por severidade.",
-  },
-  "process.alt1": {
-    en: "Affinity map of the 162 design critique findings, with sticky notes grouped into themes, such as states with different names and signals, or filters and counters that don't say what there is to do. Note colors show severity: the legend counts 38 high, 90 medium and 34 low.",
-    pt: "Mapa de afinidade dos 162 achados do design critique, com notas adesivas agrupadas em temas, como estados com nomes e sinais diferentes ou filtros e contadores que não dizem o que há para fazer. A cor de cada nota indica a gravidade: a legenda conta 38 altos, 90 médios e 34 baixos.",
+    en: "What each team receives, does and passes back, with a proposal for a single name for each state.",
+    pt: "O que cada equipe recebe, faz e devolve, com uma proposta de nomenclatura única para cada estado.",
   },
   "process.item7": {
-    en: "The patterns went beyond the screens",
-    pt: "Os padrões iam além das telas",
+    en: "Analyze each role",
+    pt: "Analisar cada papel",
   },
   "process.item8": {
-    en: "162 findings became 14 themes. The findings were 1 critical, 37 high, 90 medium and 34 low. Ten themes appeared in all three teams, which showed they were problems of the product, not of a single screen.",
-    pt: "162 achados viraram 14 temas. Os achados foram 1 crítico, 37 altos, 90 médios e 34 baixos. Dez temas apareceram nas três equipes, o que mostrou que eram problemas do produto, e não de uma tela.",
+    en: "33 screens (11 in Content, 14 in Issues Analyst, 8 in Client Service), through three lenses (usability, interface and copy clarity) and a four-question cognitive walkthrough: will the person want the right action, notice that it exists, connect the name to the effect and see that they are making progress?",
+    pt: "33 telas (11 de Conteúdo, 14 do Analista, 8 do Atendimento), com três lentes (usabilidade, interface e clareza dos textos) e um percurso cognitivo de quatro perguntas: a pessoa vai querer a ação certa, perceber que ela existe, ligar o nome ao efeito e ver que está avançando?",
   },
   "process.item9": {
-    en: "Each finding called for a response",
-    pt: "Cada achado pedia uma resposta",
+    en: "Log each finding on a card",
+    pt: "Registrar cada achado em um cartão",
   },
   "process.item10": {
-    en: "Rules and screens were separated. 55 findings were about flow and rules, 47 were pure interface, 57 were mixed and 3 were defects to report. After splitting the mixed ones, 38 were interface, 13 both types and 6 rules.",
-    pt: "Regra e tela foram separadas. 55 achados eram de fluxo e regra, 47 eram de interface pura, 57 eram mistos e 3 eram defeitos a reportar. Depois de separar os mistos, 38 eram de interface, 13 dos dois tipos e 6 de regra.",
-  },
-  "process.image-slot2": {
-    en: "Interface lens",
-    pt: "Lente de interface",
-  },
-  "process.caption2": {
-    en: "Themes sorted into flow and rule, interface, both, or defect.",
-    pt: "Temas separados em fluxo e regra, interface, os dois ou defeito.",
-  },
-  "process.alt2": {
-    en: "The 14 themes in four groups: five on flow and rule, to decide with the team before wireframes; three on interface and polish, with no rule change; five on both; and one defect to report to developers, the system help that does not open.",
-    pt: "Os 14 temas em quatro grupos: cinco de fluxo e regra, para decidir com o time antes do wireframe; três de interface e acabamento, sem mudar regra; cinco dos dois; e um defeito para reportar ao desenvolvimento, a ajuda do sistema que não abre.",
+    en: "Each finding got a unique code, severity (critical, high, medium or low), effort, evidence, impact and a recommendation. Result: 69 findings in Content, 62 in Issues Analyst and 31 in Client Service.",
+    pt: "Cada achado ganhou código único, criticidade (crítico, alto, médio ou baixo), esforço, evidência, impacto e recomendação. Resultado: 69 achados em Conteúdo, 62 no Analista e 31 no Atendimento.",
   },
   "process.item11": {
-    en: "Assumptions in plain view",
-    pt: "Suposições à vista do time",
+    en: "Group into 14 themes",
+    pt: "Agrupar em 14 temas",
   },
   "process.item12": {
-    en: "The assumptions came with what changes if they are wrong. I wrote eight assumptions based on the findings. In the flow map, each assumption appears in yellow, so the team can see where my logic ends and their confirmation begins.",
-    pt: "As suposições vieram com o que muda se estiverem erradas. Escrevi oito suposições a partir dos achados. No mapa do fluxo, cada suposição aparece em amarelo, para o time ver onde termina a minha lógica e onde começa a confirmação deles.",
-  },
-  "process.image-slot3": {
-    en: "Impact and effort",
-    pt: "Impacto e esforço",
-  },
-  "process.caption3": {
-    en: "The 14 themes placed by impact and effort.",
-    pt: "Os 14 temas posicionados por impacto e esforço.",
-  },
-  "process.alt3": {
-    en: "Impact and effort matrix with the 14 themes. High impact and low effort: themes 3, 4, 6, 9 and 14, the last one a defect to report. High impact and high effort: themes 1, 2, 7, 8, 10 and 11. Low impact and low effort: themes 5 and 12. Low impact and high effort: theme 13.",
-    pt: "Matriz de impacto e esforço com os 14 temas. Alto impacto e baixo esforço: temas 3, 4, 6, 9 e 14, este último um defeito a reportar. Alto impacto e alto esforço: temas 1, 2, 7, 8, 10 e 11. Baixo impacto e baixo esforço: temas 5 e 12. Baixo impacto e alto esforço: tema 13.",
+    en: "The 162 findings were gathered in an affinity map, with each one placed in a single theme. Grouping shifts the reading from the screen to the pattern: ten of the 14 themes cut across all three teams, which points to product and flow issues, not isolated screens.",
+    pt: "Os 162 achados foram reunidos em um mapa de afinidade, com cada um alocado em um único tema. O agrupamento desloca a leitura da tela para o padrão: dez dos 14 temas atravessam as três equipes, o que indica questões de produto e de fluxo, não de telas isoladas.",
   },
   "process.item13": {
-    en: "Fidelity matched to the moment",
-    pt: "Fidelidade na medida do momento",
+    en: "Prioritize",
+    pt: "Priorizar",
   },
   "process.item14": {
-    en: "The delivery was sized to the team's moment. I proposed the sequence: audit, synthesis, specification and wireframes, one team at a time, starting with Content. The team approved the idea and the steps. I chose a medium-fidelity delivery: enough detail to settle structure, states and wording, and light enough to change quickly while the rules were still being confirmed. The deadline was short, and this kept me from spending it on details that could still change. A higher-fidelity prototype comes later.",
-    pt: "A entrega foi dimensionada ao momento da equipe. Propus a sequência: auditoria, síntese, especificação e wireframes, uma equipe por vez, começando pelo Conteúdo. O time aprovou a ideia e as etapas. Escolhi uma entrega de média fidelidade: detalhe suficiente para fechar estrutura, estados e textos, e leve o bastante para mudar rápido enquanto as regras ainda eram confirmadas. O prazo era curto, e isso evitou gastá-lo em detalhes que ainda podiam mudar. Um protótipo de maior fidelidade vem depois.",
+    en: "Impact × effort to decide where to start, and a cut by lens to separate flow rules from interface polish.",
+    pt: "Impacto × esforço para decidir por onde começar, e um recorte por lente para separar regra de fluxo de acabamento de interface.",
   },
   "process.item15": {
-    en: "The main path first",
-    pt: "O caminho principal primeiro",
+    en: "Validate assumptions and design the flow",
+    pt: "Validar premissas e desenhar o fluxo",
   },
   "process.item16": {
-    en: "A request from the team shaped the scope. There was no need to draw every branch of every screen. I drew the main path and the states that matter, and described the branches in the specification. Issues Review is left for the next sprint and appears on the map only as \"in review\".",
-    pt: "Um pedido do time moldou o escopo. Não era preciso desenhar cada ramificação de cada tela. Desenhei o caminho principal e os estados que importam, e descrevi as ramificações na especificação. A Revisão de Issues fica para a próxima sprint e aparece no mapa só como “em revisão”.",
+    en: "Numbered hypotheses about the end-to-end flow and an annotated specification, in which each requirement points back to the finding that originated it.",
+    pt: "Hipóteses numeradas sobre o fluxo de ponta a ponta e uma especificação anotada, em que cada requisito remete ao achado que o originou.",
   },
 
   // 8. Outcome
@@ -506,12 +447,12 @@ const copy = {
     pt: "Resultado",
   },
   "outcome.lead1": {
-    en: "Content's curation flow, designed on top of the map of the whole flow.",
-    pt: "O fluxo de curadoria do Conteúdo, desenhado sobre o mapa do fluxo inteiro.",
+    en: "A diagnosis of the whole flow and the first refined screens, grounded in evidence",
+    pt: "Um diagnóstico do fluxo inteiro e as primeiras telas refinadas, ancorados em evidência",
   },
   "outcome.text1": {
-    en: "The Content team's flow is delivered: 16 desktop frames and an annotated specification for each screen, where every requirement points to the finding it came from. The project is in progress, so this is a first result, not the final one.",
-    pt: "O fluxo da equipe de Conteúdo está entregue: 16 frames desktop e uma especificação anotada para cada tela, em que cada exigência aponta para o achado de onde veio. O projeto está em andamento, então este é um primeiro resultado, e não o final.",
+    en: "I delivered 16 desktop frames for Content and an annotated specification, with each requirement linked to the finding that originated it. The project is still in progress, with the Issues Analyst and Client Service being designed. Updated in December 2026.",
+    pt: "Entreguei 16 frames desktop de Conteúdo e uma especificação anotada, com cada requisito ligado ao achado que o originou. O projeto segue em andamento, com Analista de Issues e Atendimento em desenho. Atualizado em dezembro de 2026.",
   },
   "outcome.text2": {
     en: "The problem",
@@ -522,52 +463,52 @@ const copy = {
     pt: "O que construí",
   },
   "outcome.item1": {
-    en: "Content's work was clear on screen and confusing once it left it.",
-    pt: "O trabalho do Conteúdo era claro na tela e confuso depois que saía dela.",
+    en: "The same concept had different names on each screen",
+    pt: "O mesmo conceito tinha nomes diferentes em cada tela",
   },
   "outcome.item2": {
-    en: "A map of the whole flow, with every return path named.",
-    pt: "Um mapa do fluxo inteiro, com cada caminho de volta nomeado.",
+    en: "A single naming proposal for each state of the flow",
+    pt: "Uma proposta de nomenclatura única para cada estado do fluxo",
   },
   "outcome.item3": {
-    en: "One click in Content could undo other teams' work.",
-    pt: "Um clique no Conteúdo podia desfazer o trabalho de outras equipes.",
+    en: "The flow's return paths, such as returning, editing and revoking, had no defined destination",
+    pt: "Os retornos do fluxo, como devolução, edição e revogação, não tinham destino definido",
   },
   "outcome.item4": {
-    en: "Rules for editing and revoking, written for the team to confirm.",
-    pt: "Regras para editar e revogar, escritas para o time confirmar.",
+    en: "Numbered premises, with the effect of each one if it changes, for the team to validate",
+    pt: "Premissas numeradas, com o efeito de cada uma caso mude, para o time validar",
   },
   "outcome.item5": {
-    en: "Some findings were waiting on decisions, and others were not.",
-    pt: "Alguns achados esperavam decisões, e outros não.",
+    en: "Flow decisions and interface polish were mixed together in the findings",
+    pt: "Decisão de fluxo e acabamento de interface se misturavam nos achados",
   },
   "outcome.item6": {
-    en: "Findings sorted into rules, interface and defects, so design could move ahead on what needed no decision.",
-    pt: "Achados separados em regra, interface e defeitos, para o desenho andar no que não precisava de decisão.",
+    en: "A cut that separates what depends on rules from what the interface can solve now",
+    pt: "Um recorte que separa o que depende de regra do que a interface resolve já",
   },
   "outcome.text4": {
-    en: "What comes next",
-    pt: "O que vem a seguir",
+    en: "Next steps",
+    pt: "Próximos passos",
   },
   "outcome.item7": {
-    en: "The Issues Analyst flow comes next, then Client Service, both designed on the same map.",
-    pt: "O fluxo do Analista de Issues vem a seguir, depois o do Atendimento, ambos desenhados sobre o mesmo mapa.",
+    en: "Design the Issues Analyst and Client Service flows on the same map and the same naming, covering success, error, loading, empty and warning states.",
+    pt: "Desenhar os fluxos do Analista de Issues e do Atendimento sobre o mesmo mapa e a mesma nomenclatura, cobrindo estados de sucesso, erro, carregamento, vazio e aviso.",
   },
   "outcome.item8": {
-    en: "The team's answers to the open questions in the flow, such as where a returned passage goes back to and who owns the client registry. The specification already says what each answer would change.",
-    pt: "As respostas do time às perguntas abertas do fluxo, como para onde volta um trecho devolvido e quem é dono do cadastro de clientes. A especificação já diz o que cada resposta mudaria.",
+    en: "Settle with the team the four decisions that shape the design, such as where a returned passage goes and who owns the client registry.",
+    pt: "Fechar com o time as quatro decisões que condicionam o desenho, como o destino de um trecho devolvido e a responsabilidade pelo cadastro de clientes.",
   },
   "outcome.item9": {
-    en: "Usability testing of the design. There are no outcome metrics yet, and these are design deliverables, not usage results.",
-    pt: "Testes de usabilidade do desenho. Ainda não há métricas de resultado, e estas são entregas de design, não resultados de uso.",
+    en: "Plan usability tests with the people who use the screens every day, to measure the effect of the changes, since there are no outcome metrics yet.",
+    pt: "Planejar testes de usabilidade com quem usa as telas no dia a dia, para medir o efeito das mudanças, já que ainda não há métricas de resultado.",
   },
   "outcome.text5": {
     en: "What I take from this",
     pt: "O que levo disso",
   },
   "outcome.text6": {
-    en: "In a flow shared by several teams, the hard part is not the screen. It is the moment one team hands the work to the next.",
-    pt: "Em um fluxo compartilhado por várias equipes, a parte difícil não é a tela. É o momento em que uma equipe passa o trabalho para a próxima.",
+    en: "In flows between teams, the design challenge lies in the handoff of work, not inside each screen.",
+    pt: "Em fluxos entre equipes, o desafio de design está na passagem do trabalho, não dentro de cada tela.",
   },
 
   // 9. Menu lateral do case e rodapé

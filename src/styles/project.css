@@ -166,3 +166,20 @@
 html[lang="pt-BR"] :is(.case h1, .case-quote__text, .card__text) {
   text-wrap: balance;
 }
+
+/*
+ * Desktop: os títulos das seções preenchem cada linha até a largura da coluna,
+ * como o parágrafo logo abaixo ("wrap", e não "pretty", que encurta linhas).
+ * Se a última linha ficar com uma palavra só (viúva), o script do layout
+ * tenta "pretty" (desce o mínimo de palavras); se ainda sobrar viúva, marca
+ * data-wrap="balance" e o título quebra equilibrado (regra de global.css).
+ */
+@media (min-width: 1024px) {
+  html[lang="pt-BR"] .case__content h2:not([data-wrap]) {
+    text-wrap: wrap;
+  }
+
+  html[lang="pt-BR"] .case__content h2[data-wrap="pretty"] {
+    text-wrap: pretty;
+  }
+}

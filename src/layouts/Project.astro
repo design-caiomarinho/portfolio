@@ -18,6 +18,54 @@ interface Props {
 
 const { title, description, project, sections } = Astro.props;
 const t = useUI(getLang(Astro.url)).project;
+
+/*
+ * Padrões de todos os cases, aplicados ao HTML do case (um case novo já segue
+ * as regras sem mexer no texto):
+ * 1. Título (h1–h4) e citação não terminam com ponto final. Reticências,
+ *    ? e ! ficam.
+ * 2. Em títulos e citações, nenhuma palavra curta fica sobrando no fim da
+ *    linha: um espaço inseparável prende à palavra seguinte
+ *    - palavras de até 3 letras ("o", "é", "de", "ela", "Mas,");
+ *    - a primeira palavra de uma frase ("lá. Quem encontra").
+ *    Palavra que fecha frase (. ? !) não se prende à próxima.
+ *    Nos títulos de card e de etapa (h3, h4), que têm linhas curtas, só as
+ *    palavras de uma letra se prendem; prender mais criaria linhas a mais.
+ */
+const GLUE_BLOCKS = /(<(h[1-4])\b[^>]*>|<p\b[^>]*class="[^"]*case-quote__text[^"]*"[^>]*>)([\s\S]*?)(<\/(?:h[1-4]|p)>)/g;
+const endsSentence = (word: string) => /[.?!…]["”’)]*$/.test(word);
+const letters = (word: string) => (word.match(/\p{L}/gu) ?? []).length;
+
+function glueText(text: string, shortWord: number, sentenceStart: boolean) {
+  // Separa palavras e espaços comuns (o espaço inseparável já existente fica dentro da palavra)
+  const parts = text.split(/([ \t\r\n]+)/);
+  for (let i = 1; i < parts.length - 1; i += 2) {
+    const word = parts[i - 1];
+    const next = parts[i + 1];
+    if (!word || !next || endsSentence(word)) continue;
+    const prev = i >= 3 ? parts[i - 3] : "";
+    const startsSentence = sentenceStart && i > 1 && endsSentence(prev);
+    if (letters(word) <= shortWord || startsSentence) parts[i] = " ";
+  }
+  return parts.join("");
+}
+
+// Só mexe no texto, nunca dentro das tags
+const glueShortWords = (html: string, tag?: string) => {
+  const small = tag === "h3" || tag === "h4";
+  return html
+    .split(/(<[^>]+>)/)
+    .map((part) => (part.startsWith("<") ? part : glueText(part, small ? 1 : 3, !small)))
+    .join("");
+};
+
+// Ponto final no fim do bloco (reticências ficam)
+const dropFinalPeriod = (html: string) => html.replace(/(?<!\.)\.(\s*)$/, "$1");
+
+const content = (await Astro.slots.render("default")).replace(
+  GLUE_BLOCKS,
+  (_, open, tag, inner, close) => open + glueShortWords(dropFinalPeriod(inner), tag) + close,
+);
 ---
 
 <Base title={title} description={description}>
@@ -25,7 +73,7 @@ const t = useUI(getLang(Astro.url)).project;
   <main class="case">
     <div class="case__layout">
       <div class="case__content">
-        <slot />
+        <Fragment set:html={content} />
       </div>
 
       <aside class="case__index">
@@ -177,8 +225,65 @@ const t = useUI(getLang(Astro.url)).project;
     sync();
   });
 
-  // Fonte carregada pode mudar a largura do menu
-  document.fonts?.ready.then(fitColumn);
+  /*
+   * Títulos em português no desktop: preenchem a largura (ver project.css).
+   * Se a última linha ficar com uma palavra só (viúva), desce o mínimo de
+   * palavras ("pretty") ou, se não bastar, equilibra (data-wrap). Palavras
+   * presas por espaço inseparável ("o mapa") contam como uma só.
+   */
+  const wide = window.matchMedia("(min-width: 1024px)");
+  const headings =
+    document.documentElement.lang === "pt-BR"
+      ? Array.from(document.querySelectorAll<HTMLElement>(".case__content h2"))
+      : [];
+
+  // Topo da linha de cada palavra do título
+  function wordTops(el: HTMLElement) {
+    const tops: number[] = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent ?? "";
+      for (const match of text.matchAll(/[^ \t\r\n]+/g)) {
+        range.setStart(node, match.index!);
+        range.setEnd(node, match.index! + match[0].length);
+        const rect = range.getClientRects()[0];
+        if (rect) tops.push(Math.round(rect.top));
+      }
+    }
+    return tops;
+  }
+
+  // Última linha com uma palavra só (o título tem mais de uma linha)
+  function hasWidow(h: HTMLElement) {
+    const tops = wordTops(h);
+    if (new Set(tops).size < 2) return false;
+    const last = Math.max(...tops);
+    return tops.filter((top) => top === last).length === 1;
+  }
+
+  // Preenche a linha; com viúva tenta "pretty"; se ainda sobrar, equilibra
+  function fitHeadings() {
+    for (const h of headings) {
+      h.removeAttribute("data-wrap");
+      if (!wide.matches || !hasWidow(h)) continue;
+      h.setAttribute("data-wrap", "pretty");
+      if (hasWidow(h)) h.setAttribute("data-wrap", "balance");
+    }
+  }
+  fitHeadings();
+  wide.addEventListener("change", fitHeadings);
+  let headingsTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(headingsTimer);
+    headingsTimer = window.setTimeout(fitHeadings, 100);
+  });
+
+  // Fonte carregada pode mudar a largura do menu e as quebras dos títulos
+  document.fonts?.ready.then(() => {
+    fitColumn();
+    fitHeadings();
+  });
 
   let ticking = false;
 

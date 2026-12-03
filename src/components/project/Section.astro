@@ -3,7 +3,7 @@
 interface Props {
   id: string;
   label: string;
-  gap?: "3xl" | "2xl";
+  gap?: "5xl" | "3xl" | "2xl";
 }
 
 const { id, label, gap = "3xl" } = Astro.props;
@@ -41,6 +41,10 @@ const { id, label, gap = "3xl" } = Astro.props;
   .section__body {
     display: flex;
     flex-direction: column;
+  }
+
+  .section__body--5xl {
+    gap: var(--space-stack-5xl);
   }
 
   .section__body--3xl {
