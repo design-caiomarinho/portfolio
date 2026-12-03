@@ -30,9 +30,6 @@ const images: Record<string, string | undefined> = {
   "mark": "/projects/prysmo/screen-mark.webp",
   "marked": "/projects/prysmo/screen-marked.webp",
   "trail": "/projects/prysmo/screen-trail.webp",
-  "affinity": "/projects/prysmo/affinity-map.webp",
-  "interface-lens": "/projects/prysmo/interface-lens.webp",
-  "impact-effort": "/projects/prysmo/impact-effort.webp",
 };
 
 // Galeria na ordem de uso, uma linha por item; linha com duas telas vira grid de 2.
@@ -108,6 +105,11 @@ const metaItem = (key: PrysmoKey) => {
       <p>{t("intro.text1")}</p>
       <p>{t("intro.text2")}</p>
     </div>
+
+    <blockquote class="case-quote">
+      <p class="case-label">{t("intro.quote-label")}</p>
+      <p class="case-quote__text">{t("intro.quote")}</p>
+    </blockquote>
   </Section>
 
   <Section id="context" label={label("context")}>
@@ -115,20 +117,6 @@ const metaItem = (key: PrysmoKey) => {
       <p>{t("context.text1")}</p>
       <p>{t("context.text2")}</p>
     </div>
-
-    <div class="case-cards cards--three">
-      {
-        ([1, 2, 3] as const).map((n) => (
-          <Card
-            label={`${t("context.step")} ${n}`}
-            title={t(`context.team${n}.name`)}
-            text={t(`context.team${n}.text`)}
-          />
-        ))
-      }
-    </div>
-
-    <p>{t("context.text3")}</p>
 
     <BeforeAfter
       before={{ src: "/projects/prysmo/notes-before.webp", alt: t("context.compare-before-alt") }}
@@ -159,6 +147,8 @@ const metaItem = (key: PrysmoKey) => {
       }
     </div>
 
+    <p>{t("problem.text4")}</p>
+
     <ImageSlot
       label={t("problem.image-slot1")}
       caption={t("problem.caption1")}
@@ -173,10 +163,9 @@ const metaItem = (key: PrysmoKey) => {
     </blockquote>
   </Section>
 
-  <Section id="solution" label={label("solution")} gap="2xl">
+  <Section id="solution" label={label("solution")} gap="5xl">
     <div class="case-block">
       <h2>{t("solution.lead1")}</h2>
-      <p>{t("solution.text1")}</p>
     </div>
 
     <div class="steps steps--balanced">
@@ -186,13 +175,14 @@ const metaItem = (key: PrysmoKey) => {
             label={t(`solution.d${n}.label`)}
             title={t(`solution.d${n}.title`)}
             text={t(`solution.d${n}.text`)}
+            final={n === 3}
           />
         ))
       }
     </div>
   </Section>
 
-  <Section id="process" label={label("process")} gap="2xl">
+  <Section id="process" label={label("process")} gap="5xl">
     <h2>{t("process.lead1")}</h2>
 
     <div class="steps steps--media">
@@ -210,15 +200,7 @@ const metaItem = (key: PrysmoKey) => {
         label={t("process.step3.label")}
         title={t("process.item5")}
         text={t("process.item6")}
-      >
-        <ImageSlot
-          label={t("process.image-slot1")}
-          caption={t("process.caption1")}
-          alt={t("process.alt1")}
-          ratio="1731 / 2000"
-          src={images["affinity"]}
-        />
-      </Step>
+      />
       <Step
         label={t("process.step4.label")}
         title={t("process.item7")}
@@ -228,28 +210,12 @@ const metaItem = (key: PrysmoKey) => {
         label={t("process.step5.label")}
         title={t("process.item9")}
         text={t("process.item10")}
-      >
-        <ImageSlot
-          label={t("process.image-slot2")}
-          caption={t("process.caption2")}
-          alt={t("process.alt2")}
-          ratio="1731 / 2000"
-          src={images["interface-lens"]}
-        />
-      </Step>
+      />
       <Step
         label={t("process.step6.label")}
         title={t("process.item11")}
         text={t("process.item12")}
-      >
-        <ImageSlot
-          label={t("process.image-slot3")}
-          caption={t("process.caption3")}
-          alt={t("process.alt3")}
-          ratio="1725 / 2000"
-          src={images["impact-effort"]}
-        />
-      </Step>
+      />
       <Step
         label={t("process.step7.label")}
         title={t("process.item13")}
@@ -352,6 +318,11 @@ const metaItem = (key: PrysmoKey) => {
   /* Quatro cards: 2 × 2 (em vez de 3 + 1 sozinho), todos do mesmo tamanho */
   .cards--two {
     grid-auto-rows: 1fr;
+  }
+
+  /* Texto ocupa a largura do card: "balance" encurtava as linhas e sobrava espaço à direita */
+  :global(html[lang="pt-BR"]) .cards--two :global(.card__text) {
+    text-wrap: pretty;
   }
 
   @media (min-width: 600px) {
